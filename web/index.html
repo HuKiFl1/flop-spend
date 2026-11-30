@@ -9,6 +9,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="arc/foundation.css">
 <link rel="stylesheet" href="arc/badge.css">
+<link rel="stylesheet" href="arc/input.css">
+<link rel="stylesheet" href="arc/alert.css">
+<link rel="stylesheet" href="arc/empty-state.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,18 +22,30 @@
     <p class="muted"><a href="https://github.com/xbtMelchizedek/flop-spend">GitHub</a> · <a href="data/spend.json">spend.json</a> · <a href="data/epoch.json">epoch.json</a> (Merkle root over the same settlements, checkable with <a href="https://github.com/xbtMelchizedek/flop-receipt-root">flop-receipt-root</a>) · Rebuilt every 2 hours.</p>
   </header>
 
-  <section class="panel" id="mode" role="status"></section>
+  <section id="mode" role="status"></section>
 
   <section class="panel">
     <h2>Look up an address</h2>
-    <label>SS58 address <input id="q" placeholder="5F…" autocomplete="off" spellcheck="false"></label>
+    <div class="field">
+      <label class="field-label" for="q">SS58 address</label>
+      <input class="field-input" id="q" placeholder="5F…" autocomplete="off" spellcheck="false">
+    </div>
     <div id="hit" class="hit"></div>
   </section>
 
   <section class="panel">
     <h2>Spend by address</h2>
     <div id="meta" class="muted"></div>
-    <div class="wrap"><table id="tbl"></table></div>
+    <div class="wrap">
+      <table id="tbl"></table>
+      <div id="empty" class="empty-state" hidden>
+        <div class="empty-state-icon" aria-hidden="true"></div>
+        <div class="empty-state-copy">
+          <h3>No settled spend to show</h3>
+          <p>This window has no finalized inference settlements yet.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="panel">

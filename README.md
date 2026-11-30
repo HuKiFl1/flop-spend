@@ -98,4 +98,4 @@ npm run record     # re-record test/fixtures/devnet_replay.json from live devnet
 
 The tests replay one real devnet recording: every explorer response and chain read from a build and two `has-spent` calls. Testnet outages, disagreements and filter failures are labelled synthetic edits on top of it (see `test/fixtures/README.md`). One dependency: flop-receipt-root. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
-MIT. The page uses Arc UI foundation tokens (MIT, see `web/arc/LICENSE`).
+MIT. The page uses Arc UI foundation tokens and adapted free Arc input, badge, alert and empty-state CSS (MIT, Copyright (c) 2026 Elia Kuratli; see `web/arc/LICENSE`).

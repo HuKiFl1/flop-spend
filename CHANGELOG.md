@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (2026-11-30)
+
+- Dashboard lookup, status and empty table use adapted Arc free input, alert and empty-state CSS (MIT, `web/arc/`), re-skinned to the existing foundation tokens, instead of generic form and message styles.
+
+
 ## 0.1.1 (2026-11-26)
 
 - Measures live FLOP Testnet. `flop-receipt-root` is now `v0.3.2`, which reads the testnet explorer finalized head from `/api/stats` and `/api/blocks/<n>` when `/api/health` is HTTP 404 (still the case on `testnet.flopscan.io`), and pins genesis plus the block hash on `https://testnet.flop.network`. `flop-spend status` and `has-spent --network auto` therefore switch to testnet once settlements exist, instead of staying on devnet because of the 404.

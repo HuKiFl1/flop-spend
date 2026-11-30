@@ -1,0 +1,16 @@
+/* Adapted from Arc's free alert (registry/components/alert/alert.module.css, MIT, see LICENSE).
+   Changes: CSS-module names flattened under .alert, dismiss control and AnimatePresence
+   margin override dropped — this page is vanilla HTML and the status alerts are not dismissible.
+   Layout, tones, typography and reduced-motion-safe defaults are kept. */
+.alert { display: flex; align-items: start; gap: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-control); padding: var(--space-4); background: var(--surface); box-shadow: var(--shadow-resting); }
+.alert-icon { position: relative; display: grid; flex: 0 0 auto; place-items: center; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: currentColor; }
+.alert-icon::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--surface); }
+.alert-copy { flex: 1; min-width: 0; }
+.alert-title { position: relative; display: block; font-size: var(--text-sm); font-weight: 500; color: var(--foreground); }
+.alert-description { position: relative; margin: var(--space-1) 0 0; color: var(--text-secondary); font-size: var(--text-xs); line-height: var(--leading-body); }
+.alert-description:first-child { margin-top: 0; }
+.alert.info .alert-icon { color: var(--info, var(--accent)); }
+.alert.success .alert-icon { color: var(--success); }
+.alert.warning .alert-icon { color: var(--warning); }
+.alert.danger .alert-icon { color: var(--danger); }
+.alert.neutral .alert-icon { color: var(--text-secondary); }

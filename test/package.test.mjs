@@ -26,3 +26,17 @@ test('package: the bin runs through a symlink (npx) and prints help', () => {
   const bad = spawnSync(process.execPath, [link, 'has-spent', 'nope'], { encoding: 'utf8' });
   assert.equal(bad.status, 2);
 });
+
+test('package: dashboard vendors free Arc input, alert and empty-state', () => {
+  const html = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
+  for (const f of ['input.css', 'alert.css', 'empty-state.css']) {
+    assert.match(html, new RegExp(`arc/${f.replace('.', '\\.')}`));
+    const css = readFileSync(new URL(`../web/arc/${f}`, import.meta.url), 'utf8');
+    assert.match(css, /Adapted from Arc's free/);
+    assert.match(css, /MIT/);
+  }
+  assert.match(html, /class="field-input"/);
+  assert.match(html, /class="empty-state"/);
+  assert.match(readFileSync(new URL('../web/arc/LICENSE', import.meta.url), 'utf8'), /Elia Kuratli/);
+  assert.match(readFileSync(new URL('../web/app.js', import.meta.url), 'utf8'), /function alertHtml/);
+});
